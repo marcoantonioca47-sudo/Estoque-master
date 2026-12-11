@@ -7,6 +7,19 @@
     <link rel="manifest" href="%BASE_URL%manifest.json" />
     <link rel="apple-touch-icon" href="%BASE_URL%favicon.svg" />
     <meta name="theme-color" content="#059669" />
+    <script>
+      // Restaura a preferência visual antes de carregar o React e o CSS.
+      // O localStorage permanece no mesmo endereço mesmo quando uma nova versão é publicada.
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('theme');
+          if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+          else if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+        } catch (error) {
+          // Se o armazenamento estiver indisponível, mantém o tema padrão.
+        }
+      })();
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
