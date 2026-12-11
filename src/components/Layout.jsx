@@ -68,8 +68,8 @@ export default function Layout() {
           Desenvolvido por <span className="font-semibold text-foreground/70">{DESENVOLVEDOR}</span>
         </footer>
 
-        <MobileNav />
       </div>
+      <MobileNav />
       <UpdateChecker />
       <SettingsModal open={settingsOpen} onOpenChange={handleSettingsChange} />
     </div>
