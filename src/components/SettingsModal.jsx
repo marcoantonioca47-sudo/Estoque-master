@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ResponsiveModal from "@/components/ResponsiveModal";
 import { Button } from "@/components/ui/button";
-import { Moon, Sun, Loader2, Download, LogOut, LockKeyhole, Eye, EyeOff, CheckCircle2, AlertCircle } from "lucide-react";
+import { Moon, Sun, Loader2, Download, Smartphone, LogOut, LockKeyhole, Eye, EyeOff, CheckCircle2, AlertCircle } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/api/base44Client";
 import { getTema, aplicarTema } from "@/lib/theme";
@@ -174,6 +174,20 @@ export default function SettingsModal({ open, onOpenChange }) {
             </Button>
           </form>
         </section>
+
+        <button
+          type="button"
+          onClick={instalarAplicativo}
+          className="w-full flex items-center justify-between rounded-xl border p-3 select-none"
+        >
+          <span className="flex items-center gap-2 text-sm font-medium">
+            <Smartphone className="w-4 h-4" />
+            {instalado ? "Aplicativo instalado" : "Instalar aplicativo"}
+          </span>
+          <span className="text-xs text-muted-foreground">
+            {instalado ? "Instalado" : "Adicionar à tela inicial"}
+          </span>
+        </button>
 
         <button
           type="button"
