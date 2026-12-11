@@ -8,6 +8,18 @@
     <link rel="apple-touch-icon" href="%BASE_URL%favicon.svg" />
     <meta name="theme-color" content="#059669" />
     <script>
+      // Captura o convite de instalação assim que o navegador o disponibiliza,
+      // mesmo antes de o usuário abrir a janela de Configurações.
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        window.__estoqueInstallPrompt = event;
+        window.dispatchEvent(new Event('estoque-install-available'));
+      });
+      window.addEventListener('appinstalled', function () {
+        window.__estoqueInstallPrompt = null;
+      });
+    </script>
+    <script>
       // Restaura a preferência visual antes de carregar o React e o CSS.
       // O localStorage permanece no mesmo endereço mesmo quando uma nova versão é publicada.
       (function () {
