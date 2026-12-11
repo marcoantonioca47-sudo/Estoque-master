@@ -43,20 +43,38 @@ export default function SettingsModal({ open, onOpenChange }) {
       window.alert("O Estoque Master já está instalado neste dispositivo.");
       return;
     }
+
+    const ua = window.navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+
+    // No iPhone o iOS não permite que um site abra diretamente a ação
+    // "Adicionar à Tela de Início". O usuário precisa usar o menu do Safari.
+    if (isIOS) {
+      const isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+      window.alert(
+        isSafari
+          ? "Para adicionar o Estoque Master à tela inicial:\\n\\n1. Toque em Compartilhar (quadrado com seta para cima), na barra do Safari.\\n2. Role o menu e toque em “Adicionar à Tela de Início”.\\n3. Toque em “Adicionar”."
+          : "Para instalar no iPhone, abra este endereço no Safari. Depois toque em Compartilhar (quadrado com seta para cima) e escolha “Adicionar à Tela de Início”."
+      );
+      return;
+    }
+
+    // No Android, usa o prompt oficial de instalação do navegador (PWA).
     if (installPrompt) {
-      installPrompt.prompt();
+      await installPrompt.prompt();
       const choice = await installPrompt.userChoice;
       if (choice?.outcome === "accepted") setInstalado(true);
       setInstallPrompt(null);
       return;
     }
-    const ua = window.navigator.userAgent || "";
-    const isIOS = /iPad|iPhone|iPod/.test(ua) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
-    if (isIOS) {
-      window.alert("Para instalar o Estoque Master no iPhone:\\n\\n1. Abra este site pelo Safari.\\n2. Toque no botão Compartilhar (quadrado com seta para cima).\\n3. Escolha “Adicionar à Tela de Início”.\\n4. Toque em “Adicionar”.");
-    } else {
-      window.alert("Para instalar, abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.");
+
+    if (isAndroid) {
+      window.alert("A instalação automática ainda não foi liberada por este navegador. Abra o Estoque Master no Google Chrome, toque no menu ⋮ e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.");
+      return;
     }
+
+    window.alert("Abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.");
   };
 
   useEffect(() => {
