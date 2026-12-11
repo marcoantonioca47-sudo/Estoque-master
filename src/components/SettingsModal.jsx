@@ -21,19 +21,21 @@ export default function SettingsModal({ open, onOpenChange }) {
   const [instalado, setInstalado] = useState(false);
 
   useEffect(() => {
-    const onBeforeInstall = (event) => {
-      event.preventDefault();
-      setInstallPrompt(event);
+    const syncInstallPrompt = () => {
+      if (window.__estoqueInstallPrompt) setInstallPrompt(window.__estoqueInstallPrompt);
     };
     const onInstalled = () => {
       setInstalado(true);
       setInstallPrompt(null);
+      window.__estoqueInstallPrompt = null;
     };
     setInstalado(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true);
-    window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    // O evento pode acontecer antes de o usuário abrir Configurações.
+    syncInstallPrompt();
+    window.addEventListener("estoque-install-available", syncInstallPrompt);
     window.addEventListener("appinstalled", onInstalled);
     return () => {
-      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      window.removeEventListener("estoque-install-available", syncInstallPrompt);
       window.removeEventListener("appinstalled", onInstalled);
     };
   }, []);
@@ -66,6 +68,7 @@ export default function SettingsModal({ open, onOpenChange }) {
       const choice = await installPrompt.userChoice;
       if (choice?.outcome === "accepted") setInstalado(true);
       setInstallPrompt(null);
+      window.__estoqueInstallPrompt = null;
       return;
     }
 
