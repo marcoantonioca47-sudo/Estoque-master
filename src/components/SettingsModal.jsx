@@ -17,6 +17,47 @@ export default function SettingsModal({ open, onOpenChange }) {
   const [salvandoSenha, setSalvandoSenha] = useState(false);
   const [senhaMensagem, setSenhaMensagem] = useState(null);
   const [mostrarSenhas, setMostrarSenhas] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [instalado, setInstalado] = useState(false);
+
+  useEffect(() => {
+    const onBeforeInstall = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    const onInstalled = () => {
+      setInstalado(true);
+      setInstallPrompt(null);
+    };
+    setInstalado(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true);
+    window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  const instalarAplicativo = async () => {
+    if (instalado) {
+      window.alert("O Estoque Master já está instalado neste dispositivo.");
+      return;
+    }
+    if (installPrompt) {
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice?.outcome === "accepted") setInstalado(true);
+      setInstallPrompt(null);
+      return;
+    }
+    const ua = window.navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      window.alert("Para instalar o Estoque Master no iPhone:\\n\\n1. Abra este site pelo Safari.\\n2. Toque no botão Compartilhar (quadrado com seta para cima).\\n3. Escolha “Adicionar à Tela de Início”.\\n4. Toque em “Adicionar”.");
+    } else {
+      window.alert("Para instalar, abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.");
+    }
+  };
 
   useEffect(() => {
     if (open) {
