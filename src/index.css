@@ -11,7 +11,6 @@
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 158 72%  thirty;
     --primary: 158 72% 30%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 30% 94%;
@@ -112,4 +111,78 @@ button:active { transform: scale(.97); }
 .dark main [class*="rounded-2xl"][class*="border"] { box-shadow: 0 12px 30px -18px #000, inset 0 1px 0 hsl(0 0% 100% / .035); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* Profundidade 3D: superfícies elevadas, reflexos e interação tátil */
+:root {
+  --em-shadow-soft: 0 14px 30px -18px hsl(222 50% 8% / .28), 0 5px 12px hsl(222 50% 8% / .06);
+  --em-shadow-raised: 0 22px 38px -20px hsl(158 72% 24% / .34), 0 9px 18px hsl(222 50% 8% / .10), inset 0 1px 0 hsl(0 0% 100% / .72);
+}
+#root { perspective: 1400px; }
+header {
+  box-shadow: 0 12px 34px -26px hsl(222 50% 8% / .55), inset 0 -1px 0 hsl(0 0% 100% / .2);
+}
+header > div > div:first-child > div:first-child {
+  transform: translateZ(18px);
+  box-shadow: 0 9px 0 -5px hsl(158 65% 20% / .28), 0 14px 24px -12px hsl(158 70% 24% / .65), inset 0 1px 0 hsl(0 0% 100% / .5);
+}
+main [class*="rounded-xl"][class*="border"],
+main [class*="rounded-2xl"][class*="border"],
+.em-card {
+  position: relative;
+  transform-style: preserve-3d;
+  box-shadow: var(--em-shadow-soft);
+  background-image: linear-gradient(145deg, hsl(var(--card) / .96), hsl(var(--card) / .78));
+}
+main [class*="rounded-xl"][class*="border"]::before,
+main [class*="rounded-2xl"][class*="border"]::before,
+.em-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, hsl(0 0% 100% / .28), transparent 38%, transparent 72%, hsl(var(--primary) / .035));
+}
+@media (hover:hover) and (prefers-reduced-motion: no-preference) {
+  main [class*="rounded-xl"][class*="border"]:hover,
+  main [class*="rounded-2xl"][class*="border"]:hover,
+  .em-card:hover {
+    transform: perspective(900px) translateY(-4px) rotateX(1deg);
+    box-shadow: var(--em-shadow-raised);
+  }
+}
+main button:not(:disabled), header button, nav a {
+  box-shadow: 0 4px 0 -2px hsl(var(--foreground) / .12), 0 7px 14px -10px hsl(var(--foreground) / .35);
+}
+main button:active:not(:disabled), header button:active, nav a:active {
+  transform: translateY(2px) scale(.985);
+  box-shadow: 0 1px 0 hsl(var(--foreground) / .12);
+}
+main button[class*="bg-primary"],
+main button[class*="bg-emerald"],
+main button[type="submit"] {
+  box-shadow: 0 5px 0 -2px hsl(var(--primary) / .55), 0 10px 20px -12px hsl(var(--primary) / .8), inset 0 1px 0 hsl(0 0% 100% / .25);
+}
+nav {
+  box-shadow: 0 -14px 36px -24px hsl(222 50% 8% / .55), inset 0 1px 0 hsl(0 0% 100% / .35);
+}
+nav a[aria-current="page"], nav a.active {
+  background: linear-gradient(145deg, hsl(var(--primary) / .16), hsl(var(--primary) / .06));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / .5), 0 5px 12px -8px hsl(var(--primary) / .65);
+}
+.dark main [class*="rounded-xl"][class*="border"],
+.dark main [class*="rounded-2xl"][class*="border"],
+.dark .em-card {
+  background-image: linear-gradient(145deg, hsl(222 34% 15% / .98), hsl(222 34% 10% / .94));
+  box-shadow: 0 16px 34px -20px #000, inset 0 1px 0 hsl(0 0% 100% / .07), inset 0 -1px 0 hsl(0 0% 0% / .18);
+}
+.dark header, .dark nav {
+  box-shadow: 0 14px 36px -25px #000, inset 0 1px 0 hsl(0 0% 100% / .06);
+}
+@media (prefers-reduced-motion: reduce) {
+  main [class*="rounded-xl"][class*="border"],
+  main [class*="rounded-2xl"][class*="border"],
+  .em-card { transform: none !important; }
 }
