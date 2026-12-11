@@ -24,7 +24,7 @@ export default function Register() {
     setLoading(true);
     try {
       const result = await base44.auth.register({ email, password });
-      if (result.session) window.location.href = "/";
+      if (result.session) window.location.assign(`${import.meta.env.BASE_URL}#/`);
       else setMessage("Conta criada. Confirme seu e-mail pelo link enviado para entrar.");
     } catch (err) {
       setError(err.message || "Não foi possível criar a conta.");
