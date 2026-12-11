@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   TrendingUp, TrendingDown, Wallet, AlertCircle, Package,
-  ArrowLeftRight, Users, ShoppingCart, Sparkles, Loader2, PackageCheck,
+  ArrowLeftRight, Users, ShoppingCart,
 } from "lucide-react";
 import {
   BarChart, Bar, XAxis, ResponsiveContainer, Tooltip,
@@ -42,28 +42,32 @@ export default function Home() {
   const [reposicoes, setReposicoes] = useState([]);
   const [reposLoading, setReposLoading] = useState(false);
 
-  const gerarReposicao = async () => {
+  const gerarReposicao = () => {
     setReposLoading(true);
-    try {
-      const res = await base44.functions.invoke("aiReposicao", {});
-      setReposicoes(res.data.reposicoes || []);
-    } catch (e) {
-      setReposicoes([]);
-    } finally {
-      setReposLoading(false);
-    }
+    const lista = produtos
+      .filter((p) => Number(p.quantidade || 0) <= 3)
+      .map((p) => ({
+        produto: p.nome,
+        estoque_atual: Number(p.quantidade || 0),
+        sugestao_quantidade: Math.max(5 - Number(p.quantidade || 0), 1),
+        urgencia: Number(p.quantidade || 0) === 0 ? "alta" : Number(p.quantidade || 0) <= 1 ? "media" : "baixa",
+        motivo: "Estoque abaixo do nível mínimo de 4 unidades.",
+      }));
+    setReposicoes(lista);
+    setReposLoading(false);
   };
 
-  const gerarInsights = async () => {
+  const gerarInsights = () => {
     setInsightsLoading(true);
-    try {
-      const res = await base44.functions.invoke("aiInsights", {});
-      setInsights(res.data.insights || []);
-    } catch (e) {
-      setInsights(["Não foi possível gerar insights agora."]);
-    } finally {
-      setInsightsLoading(false);
-    }
+    const baixo = produtos.filter((p) => Number(p.quantidade || 0) <= 3).length;
+    const pendente = movs.filter((m) => m.tipo === "saida" && !m.pago).reduce((s, m) => s + Number(m.valor_total || 0), 0);
+    const itens = [
+      `Foram registradas ${movsPeriodo.length} movimentações no período selecionado.`,
+      baixo ? `${baixo} produto(s) estão com estoque baixo e precisam de reposição.` : "Todos os produtos estão acima do nível mínimo de estoque.",
+      pendente > 0 ? `Há ${BRL(pendente)} em vendas a prazo ou pagamentos pendentes.` : "Não há vendas pendentes de recebimento.",
+    ];
+    setInsights(itens);
+    setInsightsLoading(false);
   };
 
   const load = async () => {
@@ -207,12 +211,12 @@ export default function Home() {
           </div>
         )}
 
-        {/* Insights IA */}
+        {/* Resumo inteligente */}
         <div className="rounded-2xl border bg-card p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-emerald-600" />
-              <span className="font-semibold text-sm">Insights IA</span>
+              <span className="font-semibold text-sm">Resumo inteligente</span>
             </div>
             <button
               onClick={gerarInsights}
@@ -224,7 +228,7 @@ export default function Home() {
           </div>
           {insightsLoading ? (
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Loader2 className="w-3.5 h-3.5 animate-spin" /> Analisando seus dados...
+              <Loader2 className="w-3.5 h-3.5 animate-spin" /> Calculando resumo...
             </div>
           ) : insights.length ? (
             <ul className="space-y-1.5">
@@ -235,11 +239,11 @@ export default function Home() {
               ))}
             </ul>
           ) : (
-            <p className="text-xs text-muted-foreground">Toque em "Gerar" para a IA analisar vendas, estoque e clientes.</p>
+            <p className="text-xs text-muted-foreground">Gere um resumo automático com base nos seus registros atuais.</p>
           )}
         </div>
 
-        {/* Reposição Inteligente */}
+        {/* Sugestão de reposição */}
         <div className="rounded-2xl border bg-card p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -256,7 +260,7 @@ export default function Home() {
           </div>
           {reposLoading ? (
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Loader2 className="w-3.5 h-3.5 animate-spin" /> Verificando estoque e vendas...
+              <Loader2 className="w-3.5 h-3.5 animate-spin" /> Calculando quantidades sugeridas...
             </div>
           ) : reposicoes.length ? (
             <ul className="space-y-2">
@@ -280,20 +284,9 @@ export default function Home() {
               ))}
             </ul>
           ) : (
-            <p className="text-xs text-muted-foreground">Toque em "Analisar" para a IA sugerir o que repor com base nas vendas.</p>
+            <p className="text-xs text-muted-foreground">Sugestões calculadas pelo nível atual de estoque.</p>
           )}
         </div>
-
-        <Link
-          to="/assistente"
-          className="rounded-2xl bg-emerald-600 p-4 flex items-center gap-3 text-white hover:bg-emerald-700 transition-colors select-none"
-        >
-          <Sparkles className="w-5 h-5 shrink-0" />
-          <div className="flex-1">
-            <p className="text-sm font-semibold">Assistente IA</p>
-            <p className="text-[11px] text-emerald-50">Pergunte sobre suas vendas e estoque</p>
-          </div>
-        </Link>
 
         {/* Estoque */}
         <div className="rounded-2xl border bg-card p-4 space-y-3">
