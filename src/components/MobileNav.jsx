@@ -1,4 +1,4 @@
-import { Home, Package, ArrowLeftRight, Users, Sparkles } from "lucide-react";
+import { Home, Package, ArrowLeftRight, Users } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
@@ -7,14 +7,13 @@ const items = [
   { to: "/produtos", label: "Estoque", icon: Package },
   { to: "/movimentos", label: "Movimentos", icon: ArrowLeftRight },
   { to: "/clientes", label: "Clientes", icon: Users },
-  { to: "/assistente", label: "IA", icon: Sparkles },
 ];
 
 export default function MobileNav() {
   const { pathname } = useLocation();
   return (
     <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-background/95 backdrop-blur border-t z-50 pb-[env(safe-area-inset-bottom)] select-none">
-      <div className="grid grid-cols-5">
+      <div className="grid grid-cols-4">
         {items.map(({ to, label, icon: Icon }) => {
           const active = pathname === to;
           return (
