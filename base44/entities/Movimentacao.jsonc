@@ -1,0 +1,81 @@
+{
+  "name": "Movimentacao",
+  "type": "object",
+  "properties": {
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "entrada",
+        "saida"
+      ],
+      "title": "Tipo"
+    },
+    "produto_id": {
+      "type": "string",
+      "title": "Produto ID"
+    },
+    "produto_nome": {
+      "type": "string",
+      "title": "Produto"
+    },
+    "quantidade": {
+      "type": "number",
+      "title": "Quantidade",
+      "default": 1
+    },
+    "valor_unitario": {
+      "type": "number",
+      "title": "Valor Unit\u00e1rio",
+      "default": 0
+    },
+    "valor_total": {
+      "type": "number",
+      "title": "Valor Total",
+      "default": 0
+    },
+    "cliente": {
+      "type": "string",
+      "title": "Cliente",
+      "default": ""
+    },
+    "forma_pagamento": {
+      "type": "string",
+      "enum": [
+        "Dinheiro",
+        "Pix",
+        "Cart\u00e3o Cr\u00e9dito",
+        "Cart\u00e3o D\u00e9bito",
+        "A Prazo"
+      ],
+      "title": "Forma de Pagamento",
+      "default": "Pix"
+    },
+    "pago": {
+      "type": "boolean",
+      "title": "Pago",
+      "default": true
+    },
+    "data": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Data"
+    }
+  },
+  "required": [
+    "tipo",
+    "produto_id",
+    "quantidade",
+    "valor_total"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

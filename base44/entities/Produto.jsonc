@@ -1,0 +1,44 @@
+{
+  "name": "Produto",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "title": "Nome"
+    },
+    "categoria": {
+      "type": "string",
+      "title": "Categoria",
+      "default": "Geral"
+    },
+    "preco_custo": {
+      "type": "number",
+      "title": "Pre\u00e7o de Custo",
+      "default": 0
+    },
+    "preco_venda": {
+      "type": "number",
+      "title": "Pre\u00e7o de Venda",
+      "default": 0
+    },
+    "quantidade": {
+      "type": "number",
+      "title": "Quantidade em Estoque",
+      "default": 0
+    }
+  },
+  "required": [
+    "nome"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
