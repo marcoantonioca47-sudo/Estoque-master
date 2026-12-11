@@ -21,7 +21,7 @@ export default function Login() {
     setLoading(true);
     try {
       await base44.auth.loginViaEmailPassword(email, password);
-      window.location.href = returnTo;
+      window.location.assign(`${import.meta.env.BASE_URL}#${returnTo}`);
     } catch (err) {
       setError(err.message || "Não foi possível entrar.");
     } finally {
