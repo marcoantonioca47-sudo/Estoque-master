@@ -14,14 +14,27 @@ export const AuthProvider = ({ children }) => {
   const checkUserAuth = useCallback(async () => {
     setIsLoadingAuth(true);
     setAuthError(null);
+    let timeoutId;
     try {
-      const currentUser = await base44.auth.me();
+      // Never leave the whole app on an infinite spinner if the auth/profile
+      // request stalls on a mobile connection or a stale browser session.
+      const currentUser = await Promise.race([
+        base44.auth.me(),
+        new Promise((_, reject) => {
+          timeoutId = window.setTimeout(
+            () => reject(new Error("A verificação da sessão demorou demais. Entre novamente.")),
+            10000
+          );
+        }),
+      ]);
       setUser(currentUser);
       setIsAuthenticated(true);
-    } catch {
+    } catch (error) {
+      console.error("Falha ao verificar sessão:", error);
       setUser(null);
       setIsAuthenticated(false);
     } finally {
+      window.clearTimeout(timeoutId);
       setIsLoadingAuth(false);
       setAuthChecked(true);
     }
@@ -37,8 +50,7 @@ export const AuthProvider = ({ children }) => {
         setIsLoadingAuth(false);
         return;
       }
-      // Defer the profile lookup so the auth callback does not block Supabase's event queue.
-      setTimeout(() => checkUserAuth(), 0);
+      window.setTimeout(() => checkUserAuth(), 0);
     });
     return () => subscription.unsubscribe();
   }, [checkUserAuth]);
