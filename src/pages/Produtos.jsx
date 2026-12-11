@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import { Plus, Pencil, Trash2, Search, Sparkles } from "lucide-react";
+import { Plus, Pencil, Trash2, Search } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import ProdutoForm from "@/components/ProdutoForm";
-import AICadastro from "@/components/AICadastro";
 import PullToRefresh from "@/components/PullToRefresh";
 import { useModalHash } from "@/hooks/useModalHash";
 
@@ -19,7 +18,6 @@ export default function Produtos() {
   const handleOpenChange = useModalHash(open, setOpen, "#editar");
   const [editando, setEditando] = useState(null);
   const [prefill, setPrefill] = useState(null);
-  const [aiOpen, setAiOpen] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -66,14 +64,6 @@ export default function Produtos() {
           <p className="text-sm text-muted-foreground">{produtos.length} produto(s) cadastrado(s)</p>
         </div>
         <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            className="rounded-full border-emerald-600 text-emerald-700"
-            size="icon"
-            onClick={() => setAiOpen(true)}
-          >
-            <Sparkles className="w-5 h-5" />
-          </Button>
           <Button
             className="bg-emerald-600 hover:bg-emerald-700 rounded-full"
             size="icon"
@@ -135,16 +125,6 @@ export default function Produtos() {
       )}
 
       <ProdutoForm open={open} onOpenChange={handleOpenChange} produto={editando} prefill={prefill} onSaved={load} />
-      <AICadastro
-        open={aiOpen}
-        onOpenChange={setAiOpen}
-        onResult={(produto) => {
-          setAiOpen(false);
-          setEditando(null);
-          setPrefill(produto);
-          setOpen(true);
-        }}
-      />
     </div>
     </PullToRefresh>
   );
