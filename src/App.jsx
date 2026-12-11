@@ -13,7 +13,6 @@ import Home from '@/pages/Home';
 import Produtos from '@/pages/Produtos';
 import Movimentacoes from '@/pages/Movimentacoes';
 import Clientes from '@/pages/Clientes';
-import Assistente from '@/pages/Assistente';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
