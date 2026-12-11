@@ -1,47 +1,46 @@
 import { useEffect, useRef, useCallback } from "react";
 
-// Pushes a location hash when a modal opens so the Android back button
-// closes the modal instead of exiting the app.
+// Keeps modal history in a query parameter so it does not overwrite the
+// HashRouter route. This preserves back-button behavior on static hosting.
 export function useModalHash(open, setOpen, hash) {
   const openRef = useRef(open);
   openRef.current = open;
   const setOpenRef = useRef(setOpen);
   setOpenRef.current = setOpen;
+  const modalKey = hash.replace(/^#/, "");
 
-  // Push a history entry (hash) when the modal opens
   useEffect(() => {
-    if (open && window.location.hash !== hash) {
-      window.history.pushState(null, "", hash);
+    if (open) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("modal") !== modalKey) {
+        url.searchParams.set("modal", modalKey);
+        window.history.pushState(null, "", url);
+      }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [open, modalKey]);
 
-  // Back button / hash change: close modal if hash no longer matches
   useEffect(() => {
     const onPop = () => {
-      if (openRef.current && window.location.hash !== hash) {
+      const url = new URL(window.location.href);
+      if (openRef.current && url.searchParams.get("modal") !== modalKey) {
         setOpenRef.current(false);
       }
     };
     window.addEventListener("popstate", onPop);
-    window.addEventListener("hashchange", onPop);
-    return () => {
-      window.removeEventListener("popstate", onPop);
-      window.removeEventListener("hashchange", onPop);
-    };
-  }, [hash]);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [modalKey]);
 
-  // Handler to pass to the modal's onOpenChange
   const handleOpenChange = useCallback((next) => {
     if (next) {
       setOpenRef.current(true);
     } else {
       setOpenRef.current(false);
-      if (window.location.hash === hash) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("modal") === modalKey) {
         window.history.back();
       }
     }
-  }, [hash]);
+  }, [modalKey]);
 
   return handleOpenChange;
 }
