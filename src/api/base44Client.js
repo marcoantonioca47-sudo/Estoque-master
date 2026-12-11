@@ -147,7 +147,7 @@ export const base44 = {
       if (error) throw error;
       window.location.assign(`${import.meta.env.BASE_URL}#/login`);
     },
-    redirectToLogin() { window.location.assign("/login"); },
+    redirectToLogin() { window.location.assign(`${import.meta.env.BASE_URL}#/login`); },
     setToken() {},
   },
   entities,
