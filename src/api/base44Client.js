@@ -127,14 +127,14 @@ export const base44 = {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${window.location.origin}/login` },
+        options: { emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}#/login` },
       });
       if (error) throw error;
       return data;
     },
     async resetPasswordRequest(email) {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/reset-password`,
+        redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}#/reset-password`,
       });
       if (error) throw error;
     },
@@ -145,7 +145,7 @@ export const base44 = {
     async logout() {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
-      window.location.assign("/login");
+      window.location.assign(`${import.meta.env.BASE_URL}#/login`);
     },
     redirectToLogin() { window.location.assign("/login"); },
     setToken() {},
