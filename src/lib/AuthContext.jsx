@@ -48,7 +48,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const navigateToLogin = () => {
-    window.location.assign("/login");
+    window.location.assign(`${import.meta.env.BASE_URL}#/login`);
   };
 
   const checkAppState = checkUserAuth;
