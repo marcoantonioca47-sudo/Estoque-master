@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   TrendingUp, TrendingDown, Wallet, AlertCircle, Package,
-  ArrowLeftRight, Users, ShoppingCart,
+  ArrowLeftRight, Users, ShoppingCart, Sparkles, Loader2,
 } from "lucide-react";
 import {
   BarChart, Bar, XAxis, ResponsiveContainer, Tooltip,
