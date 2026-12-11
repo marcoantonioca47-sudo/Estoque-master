@@ -9,31 +9,31 @@
     <meta name="theme-color" content="#059669" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
     <title>Estoque Master</title>
     <script>
       (function () {
         function showStartupError(message) {
           var root = document.getElementById('root');
           if (!root || !document.getElementById('boot-fallback')) return;
-          root.innerHTML = '<main style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;font-family:system-ui;text-align:center;background:#f8fafc;color:#0f172a"><div style="max-width:360px"><div style="font-size:20px;font-weight:700">O Estoque Master não iniciou</div><p style="font-size:14px;line-height:1.5">Seus produtos e movimentações continuam salvos. Toque abaixo para tentar abrir novamente.</p><button onclick="location.reload()" style="padding:13px 22px;border:0;border-radius:12px;background:#059669;color:white;font-weight:700">Tentar novamente</button><p style="font-size:11px;color:#64748b;word-break:break-word">' + String(message || 'Falha ao carregar os arquivos do aplicativo').slice(0,180) + '</p></div></main>';
+          var detail = String(message || 'Falha ao carregar os arquivos do aplicativo').slice(0, 180);
+          root.innerHTML = '<main style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;font-family:system-ui;text-align:center;background:#f8fafc;color:#0f172a"><div style="max-width:360px"><div style="font-size:20px;font-weight:700">O Estoque Master não iniciou</div><p style="font-size:14px;line-height:1.5">Seus produtos e movimentações continuam salvos. A inicialização falhou, mas você pode tentar novamente.</p><button onclick="location.replace(location.pathname + location.hash + (location.search ? \'&\' : \'?\') + \'reiniciar=\' + Date.now())" style="padding:13px 22px;border:0;border-radius:12px;background:#059669;color:white;font-weight:700">Tentar novamente</button><p style="font-size:11px;color:#64748b;word-break:break-word">' + detail.replace(/[&<>"]/g, function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]);}) + '</p></div></main>';
         }
         window.addEventListener('error', function (event) {
-          if (event && event.message) showStartupError(event.message);
+          if (event && (event.message || event.error)) showStartupError(event.message || event.error);
         });
         window.addEventListener('unhandledrejection', function (event) {
           var reason = event && event.reason;
-          showStartupError(reason && reason.message ? reason.message : 'Falha ao iniciar o aplicativo');
+          showStartupError(reason && reason.message ? reason.message : reason || 'Falha ao iniciar o aplicativo');
+        });
+        window.addEventListener('vite:preloadError', function (event) {
+          event.preventDefault();
+          showStartupError('Uma atualização do aplicativo não carregou. Toque em Tentar novamente.');
         });
         window.setTimeout(function () {
           if (document.getElementById('boot-fallback')) showStartupError('O aplicativo demorou para iniciar. Verifique sua conexão e tente novamente.');
-        }, 18000);
-        try {
-          var t = localStorage.getItem('theme');
-          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (dark) document.documentElement.classList.add('dark');
-        } catch (e) {
-          document.documentElement.classList.add('dark');
-        }
+        }, 22000);
       })();
     </script>
   </head>
