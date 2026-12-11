@@ -29,6 +29,24 @@ npm run build
 
 O cliente Supabase está em `src/api/base44Client.js`. As variáveis opcionais são `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`; o projeto já contém os valores públicos deste Supabase como fallback. A chave publicável pode estar no frontend; chaves secretas/service_role nunca.
 
-## Pendências
+## Publicação
 
-As funções de IA e upload de arquivos que antes dependiam do Base44 ainda precisam ser reimplementadas com Supabase Edge Functions e Storage. O código deve ser validado em CI e publicado em uma hospedagem de frontend antes de substituir o aplicativo antigo.
+- Hospedagem configurada pelo GitHub Pages com publicação automática a cada alteração na branch `main`.
+- Endereço esperado: https://marcoantonioca47-sudo.github.io/Estoque-master/
+- Aplicativo usa HashRouter para funcionar em hospedagem estática.
+- Configure no Supabase Auth > URL Configuration:
+  - Site URL: `https://marcoantonioca47-sudo.github.io/Estoque-master/`
+  - Redirect URLs: `https://marcoantonioca47-sudo.github.io/Estoque-master/**`
+  - Para desenvolvimento local: `http://localhost:5173/**`
+
+## Recursos
+
+- Cadastro, edição e exclusão de produtos.
+- Entradas, saídas/vendas, histórico de movimentações e clientes derivados das movimentações.
+- Painel com resumo, gráficos e alertas de estoque.
+- Sugestões de reposição e resumo calculados localmente a partir dos dados (sem serviço de IA externo).
+- Recursos de IA conversacional e cadastro por foto foram retirados da interface até existir uma Edge Function e credenciais próprias para IA e Storage.
+
+## Antes de substituir o app antigo
+
+Cada usuário deve criar uma senha nova usando o mesmo e-mail antigo para que o trigger associe sua conta aos dados existentes. O acesso ainda precisa ser testado com uma conta real. Os dois IDs legados sem e-mail continuam sem atribuição até identificação do proprietário. Mantenha o Base44 e os dados originais preservados até concluir esses testes.
