@@ -24,11 +24,11 @@ export default function Layout() {
   };
 
   return (
-    <div className="min-h-screen bg-muted/30">
-      <div className="mx-auto max-w-md min-h-screen bg-background flex flex-col relative shadow-sm">
-        <header className="sticky top-0 z-30 bg-background/95 backdrop-blur border-b">
-          <div className="px-4 py-2.5 flex items-center justify-between pt-[calc(env(safe-area-inset-top,0.5rem)+0.625rem)]">
-            <span className="font-bold text-sm tracking-tight">EstoqueMaster</span>
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="mx-auto max-w-6xl min-h-screen flex flex-col relative">
+        <header className="sticky top-0 z-30 bg-background/75 backdrop-blur-2xl border-b border-white/20 shadow-[0_8px_30px_-24px_rgba(0,0,0,.45)]">
+          <div className="px-5 md:px-8 py-3 flex items-center justify-between pt-[calc(env(safe-area-inset-top,0.5rem)+0.625rem)]">
+            <div className="flex items-center gap-3"><div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-600 to-teal-800 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-emerald-700/25 ring-1 ring-white/30">E</div><div><span className="block font-extrabold text-base tracking-tight">Estoque Master</span><span className="block text-[10px] uppercase tracking-[.2em] text-muted-foreground font-semibold">Gestão inteligente</span></div></div>
             <div className="flex items-center gap-1">
               <button
                 type="button"
@@ -50,7 +50,7 @@ export default function Layout() {
           </div>
         </header>
 
-        <main className="flex-1 pb-28">
+        <main className="flex-1 pb-28 md:pb-32 px-0 md:px-5">
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
@@ -64,7 +64,7 @@ export default function Layout() {
           </AnimatePresence>
         </main>
 
-        <footer className="px-4 py-3 text-center text-[11px] text-muted-foreground/80 select-none">
+        <footer className="px-4 py-5 text-center text-[11px] text-muted-foreground/80 select-none">
           Desenvolvido por <span className="font-semibold text-foreground/70">{DESENVOLVEDOR}</span>
         </footer>
 
