@@ -25,7 +25,7 @@ export default class AppErrorBoundary extends React.Component {
             </div>
             <h1 className="text-lg font-bold">Algo deu errado</h1>
             <p className="text-sm text-muted-foreground">
-              O aplicativo encontrou um problema ao carregar. Seus dados continuam salvos.
+              O aplicativo encontrou um problema ao carregar. Seus dados continuam salvos.{this.state.error?.message ? ` Detalhe: ${this.state.error.message}` : ""}
             </p>
             <button
               type="button"
@@ -36,7 +36,7 @@ export default class AppErrorBoundary extends React.Component {
             </button>
             <button
               type="button"
-              onClick={() => { window.location.href = "/"; }}
+              onClick={() => { window.location.assign(`${import.meta.env.BASE_URL}#/`); }}
               className="w-full h-11 rounded-xl border text-sm font-medium select-none"
             >
               Voltar ao início
