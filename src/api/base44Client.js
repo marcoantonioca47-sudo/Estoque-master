@@ -64,9 +64,14 @@ function entityApi(entityName) {
 
     async create(payload) {
       const created_by_id = await getLegacyUserId();
+      // As tabelas migradas usam IDs text sem DEFAULT no Postgres.
+      // Gere o identificador no cliente para cada novo produto/movimentação.
+      const id = payload?.id || (globalThis.crypto?.randomUUID
+        ? globalThis.crypto.randomUUID()
+        : `em-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`);
       const { data, error } = await supabase
         .from(table)
-        .insert({ ...payload, created_by_id })
+        .insert({ ...payload, id, created_by_id })
         .select()
         .single();
       if (error) throw error;
