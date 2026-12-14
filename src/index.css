@@ -238,3 +238,14 @@ body { min-height: 100dvh; margin: 0; }
   .em-app-main { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .em-app-shell nav a { min-height: 50px; }
 }
+
+
+/* Evita gestos de zoom acidentais no app móvel; mantém rolagem normal */
+@media (max-width: 767px) {
+  html, body, #root, .em-app-shell {
+    touch-action: pan-x pan-y;
+  }
+  input, textarea, select {
+    touch-action: pan-x pan-y;
+  }
+}
