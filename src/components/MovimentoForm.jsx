@@ -20,11 +20,13 @@ export default function MovimentoForm({ open, onOpenChange, produtos, tipoInicia
   const [formaPagamento, setFormaPagamento] = useState("Pix");
   const [pago, setPago] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [erro, setErro] = useState("");
 
   useEffect(() => {
     if (!open) return;
     const t = tipoInicial || "saida";
     setTipo(t);
+    setErro("");
     setQuantidade(1);
     setCliente("");
     setFormaPagamento("Pix");
@@ -56,7 +58,9 @@ export default function MovimentoForm({ open, onOpenChange, produtos, tipoInicia
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!produtoId) return;
+    if (!produtoId) { setErro("Selecione um produto para registrar a venda."); return; }
+    if (!(Number(quantidade) > 0)) { setErro("Informe uma quantidade maior que zero."); return; }
+    setErro("");
     setSaving(true);
     try {
       const p = produtos.find((x) => x.id === produtoId);
@@ -78,7 +82,10 @@ export default function MovimentoForm({ open, onOpenChange, produtos, tipoInicia
         quantidade: (p?.quantidade || 0) + delta,
       });
       onOpenChange(false);
-      onSaved();
+      await onSaved();
+    } catch (error) {
+      console.error("Falha ao registrar movimentação:", error);
+      setErro(error?.message || "Não foi possível registrar. Verifique sua conexão e tente novamente.");
     } finally {
       setSaving(false);
     }
@@ -163,6 +170,8 @@ export default function MovimentoForm({ open, onOpenChange, produtos, tipoInicia
               )}
             </>
           )}
+
+          {erro && <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700">{erro}</div>}
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>Cancelar</Button>
